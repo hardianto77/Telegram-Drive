@@ -1536,7 +1536,9 @@
     "unlock": "ロック解除",
     "id_number": "API IDは数値である必要があります",
     "no_spaces": "API IDとAPI Hashに空白は含められません。空白を削除してください。",
-    "credentials_required": "API IDとHashの両方が必要です。"
+    "credentials_required": "API IDとHashの両方が必要です。",
+    "phone_title": "電話番号による安全なサインイン",
+    "phone_description": "モバイルのサインインでは Telegram の電話番号と確認コードを使用します。このオープンソースクライアントを識別するため、Telegram には 1 回限りの API ID と API Hash が引き続き必要です。"
   },
   "protection_labels": {
     "decrypted": "復号済み",

@@ -1564,7 +1564,9 @@
     "unlock": "فتح القفل",
     "id_number": "يجب أن يكون API ID رقمًا",
     "no_spaces": "لا يمكن أن يحتوي API ID وAPI Hash على مسافات. أزل المسافات.",
-    "credentials_required": "يلزم إدخال كل من API ID وHash."
+    "credentials_required": "يلزم إدخال كل من API ID وHash.",
+    "phone_title": "تسجيل الدخول الآمن عبر الهاتف أولاً",
+    "phone_description": "يستخدم تسجيل الدخول على الجوال رقم هاتف تيليجرام ورمز التحقق. لا يزال تيليجرام يطلب معرّف API ID ومفتاح API Hash لمرة واحدة لتعريف هذا العميل مفتوح المصدر."
   },
   "protection_labels": {
     "decrypted": "فُك تشفيره",

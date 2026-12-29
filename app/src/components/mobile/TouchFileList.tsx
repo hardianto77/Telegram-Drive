@@ -273,7 +273,7 @@ export function TouchFileList({ files, isLoading, onDownload, onDelete, onPrevie
           </div>
           <h4 className="text-sm font-bold text-telegram-text">{i18n.t('transfer_copy.folder_empty')}</h4>
           <p className="text-xs text-telegram-subtext max-w-xs leading-relaxed">
-            Upload files or synchronise folders to begin managing content.
+            Upload files or synchronize folders to begin managing content.
           </p>
         </div>
       )}

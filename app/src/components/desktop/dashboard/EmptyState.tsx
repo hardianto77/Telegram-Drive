@@ -22,7 +22,7 @@ export function EmptyState({ onUpload }: EmptyStateProps) {
                 This folder is empty
             </h3>
             <p className="mb-5 max-w-sm text-ui text-app-text-secondary">
-                Drag and drop files here, or click the button below to upload from your computer.
+                Drag and drop files here, or choose files from your device to upload.
             </p>
 
             <Button
@@ -34,7 +34,7 @@ export function EmptyState({ onUpload }: EmptyStateProps) {
                 {t('common.upload_file')}
             </Button>
 
-            <p className="mt-5 text-badge text-app-text-tertiary">
+            <p className="mt-5 hidden text-badge text-app-text-tertiary sm:block">
                 Tip: Use <kbd className="rounded-control border border-app-border bg-app-surface-sunken/45 px-1.5 py-0.5 font-mono text-app-text-secondary">Ctrl/Cmd + F</kbd> to search
             </p>
         </div>

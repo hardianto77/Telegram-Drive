@@ -1536,7 +1536,9 @@
     "unlock": "अनलॉक करें",
     "id_number": "API ID एक संख्या होना चाहिए",
     "no_spaces": "API ID और API Hash में रिक्त स्थान नहीं हो सकते। सभी रिक्त स्थान हटाएँ।",
-    "credentials_required": "API ID और Hash दोनों आवश्यक हैं।"
+    "credentials_required": "API ID और Hash दोनों आवश्यक हैं।",
+    "phone_title": "फ़ोन-प्रथम सुरक्षित साइन इन",
+    "phone_description": "मोबाइल साइन-इन में आपका Telegram फ़ोन नंबर और सत्यापन कोड उपयोग होता है। इस ओपन-सोर्स क्लाइंट की पहचान के लिए Telegram को एक बार API ID और API Hash की आवश्यकता होती है।"
   },
   "protection_labels": {
     "decrypted": "डिक्रिप्ट किया गया",

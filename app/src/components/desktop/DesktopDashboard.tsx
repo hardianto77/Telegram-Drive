@@ -158,6 +158,7 @@ export function Dashboard({ onLogout }: { onLogout: () => void }) {
     const [transferCenterOpenRequest, setTransferCenterOpenRequest] = useState(0);
     const [showShortcuts, setShowShortcuts] = useState(false);
     const [showHelp, setShowHelp] = useState(false);
+    const [mobileNavOpen, setMobileNavOpen] = useState(false);
     const [pendingGuideAction, setPendingGuideAction] = useState<{ ownerId: string; file: DriveGuideFileRef; action: 'open' } | null>(null);
     const [guideActionBusy, setGuideActionBusy] = useState(false);
     const [supporterOfferTrigger, setSupporterOfferTrigger] = useState<SupporterPromptTrigger | null>(null);
@@ -984,7 +985,7 @@ export function Dashboard({ onLogout }: { onLogout: () => void }) {
             onDragCancel={() => setInternalDrag(null)}
             onDragEnd={handleInternalDragEnd}
         >
-            <div className="desktop-shell relative flex h-screen w-full overflow-hidden bg-app-canvas">
+            <div className="desktop-shell relative flex h-screen w-full overflow-hidden bg-app-canvas supports-[height:100dvh]:h-dvh">
                 <SyncDashboard />
                 {accountId && <TelegramCooldownBanner key={accountId} ownerId={accountId} uploads={uploadQueue} downloads={downloadQueue} />}
 
@@ -1095,6 +1096,8 @@ export function Dashboard({ onLogout }: { onLogout: () => void }) {
                 createFolderRequest={createFolderRequest}
                 activeSmartView={activeSmartView}
                 onSmartViewChange={view => { setLinksOwner(null); setActiveSmartView(view); }}
+                mobileOpen={mobileNavOpen}
+                onCloseMobile={() => setMobileNavOpen(false)}
             />
 
             <section aria-label={currentViewName} className="flex min-w-0 flex-1 flex-col">
@@ -1136,6 +1139,7 @@ export function Dashboard({ onLogout }: { onLogout: () => void }) {
                     onNewFolderClick={() => setCreateFolderRequest((value) => value + 1)}
                     onShowShortcuts={() => setShowShortcuts(true)}
                     onShowHelp={() => setShowHelp(true)}
+                    onOpenMobileNav={() => setMobileNavOpen(true)}
                 />
                 {savedMessages && <div id="saved-links-panel" role="tabpanel" aria-labelledby="saved-links-tab"
                     className={viewingLinks ? 'flex min-h-0 flex-1 flex-col' : 'hidden'}>

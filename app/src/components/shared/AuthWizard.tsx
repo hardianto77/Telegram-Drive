@@ -477,7 +477,7 @@ export function AuthWizard({ onLogin }: { onLogin: () => void }) {
         <div className="auth-gradient relative flex h-full w-full items-center justify-center overflow-y-auto p-4 pt-[calc(1rem+env(safe-area-inset-top,24px))] text-app-text sm:p-6">
             <AuthThemeToggle />
             {!!profiles?.profiles.length && (
-              <div className="absolute start-4 top-4 z-10 max-w-[65%]">
+              <div className="absolute start-4 top-[calc(1rem+env(safe-area-inset-top,24px))] z-10 max-w-[65%]">
                 <Suspense fallback={null}><AccountTrigger onLogout={signOut} /></Suspense>
               </div>
             )}

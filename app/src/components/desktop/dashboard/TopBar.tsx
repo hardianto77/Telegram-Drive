@@ -14,6 +14,7 @@ import {
     HelpCircle,
     LayoutGrid,
     List,
+    Menu,
     Moon,
     MoreHorizontal,
     Settings,
@@ -69,6 +70,7 @@ interface TopBarProps {
     onShowHelp: () => void;
     searchFilters: FileSearchFilters;
     onSearchFiltersChange: (filters: FileSearchFilters) => void;
+    onOpenMobileNav?: () => void;
 }
 
 export function TopBar({
@@ -101,6 +103,7 @@ export function TopBar({
     onShowHelp,
     searchFilters,
     onSearchFiltersChange,
+    onOpenMobileNav,
 }: TopBarProps) {
     const { theme, toggleTheme } = useTheme();
     const { t } = useTranslation();
@@ -132,11 +135,16 @@ export function TopBar({
     return (
         <>
             <header
-                className="desktop-chrome-row z-20 gap-3 bg-app-canvas"
+                className="desktop-chrome-row z-20 gap-2 bg-app-canvas sm:gap-3"
                 onClick={(event) => event.stopPropagation()}
                 onKeyDown={stopControlShortcuts}
             >
-                <div className="flex min-w-0 max-w-xl flex-1 items-center gap-2 lg:ms-2">
+                {onOpenMobileNav && (
+                    <IconButton label={t('common.folders')} onClick={onOpenMobileNav} className="shrink-0 md:hidden">
+                        <Menu className={toolbarIcon} />
+                    </IconButton>
+                )}
+                <div className="flex min-w-0 max-w-xl flex-1 items-center gap-1.5 sm:gap-2 lg:ms-2">
                     {linkTools || <>
                         <SearchField
                             data-file-search
@@ -171,8 +179,8 @@ export function TopBar({
                             <span className="font-mono">{!proxyStatus ? '…' : proxyStatus.reachable ? `${proxyStatus.latency_ms}ms` : '—'}</span>
                         </div>
                     )}
-                    <button type="button" onClick={onOpenLibrary} title={t('workspace.title')} className="quiet-control flex h-8 min-w-0 items-center gap-2 px-2 text-ui font-medium text-app-accent">
-                        <Files className="h-4 w-4 shrink-0" /><span className="truncate">{t('workspace.title')}</span>
+                    <button type="button" onClick={onOpenLibrary} title={t('workspace.title')} aria-label={t('workspace.title')} className="quiet-control flex h-8 min-w-0 items-center gap-2 px-2 text-ui font-medium text-app-accent">
+                        <Files className="h-4 w-4 shrink-0" /><span className="hidden truncate sm:inline">{t('workspace.title')}</span>
                     </button>
                     <div className="mx-1 h-4 w-px shrink-0 bg-app-border" />
                     <IconButton label={`${t('common.theme')} · ${theme === 'dark' ? t('common.light_mode') : t('common.dark_mode')}`} onClick={toggleTheme}>
@@ -203,8 +211,8 @@ export function TopBar({
 
             <section className="shrink-0 space-y-2 border-b border-app-border-subtle px-3 pt-4 lg:px-5" aria-label={t(linkTools ? 'saved_links.tab' : 'common.files')} onKeyDown={stopControlShortcuts}>
                 <div className="space-y-2">
-                    <div className="flex min-h-9 items-center gap-3">
-                        <h1 className="truncate text-[1.375rem] font-semibold leading-tight tracking-tight text-app-text" title={currentFolderName}><bdi dir="auto">{currentFolderName}</bdi></h1>
+                    <div className="flex min-h-9 flex-wrap items-center gap-2 sm:gap-3">
+                        <h1 className="min-w-0 truncate text-[1.25rem] font-semibold leading-tight tracking-tight text-app-text sm:text-[1.375rem]" title={currentFolderName}><bdi dir="auto">{currentFolderName}</bdi></h1>
                         {!linkTools && <>
                             {fileCount !== undefined && <span className="shrink-0 rounded-control bg-app-surface px-2 py-0.5 text-metadata tabular-nums text-app-text-secondary">{t('workspace.result_count', { count: fileCount })}</span>}
                             <Button variant="primary" size="lg" onClick={onUploadClick} leadingIcon={<UploadCloud className={toolbarIcon} />} className="toolbar-upload-action ms-auto">{t('common.upload')}</Button>
@@ -228,7 +236,7 @@ export function TopBar({
                                     <ArrowUpDown className={toolbarIcon} />{sortLabel}<span aria-hidden="true">{sortDirection === 'asc' ? '↑' : '↓'}</span>
                                 </button>
                                 {showViewOptions && (
-                                    <MenuPanel className="file-sort-menu absolute end-0 top-9 z-30 w-64">
+                                    <MenuPanel className="file-sort-menu absolute end-0 top-9 z-30 w-[min(16rem,calc(100vw-1.5rem))]">
                                         <div className="px-2 pb-2 pt-1 text-badge font-medium text-app-text-tertiary">{t('ui_copy.sort_files')}</div>
                                         <div className="grid grid-cols-3 gap-1" role="group" aria-label={t('ui_copy.sort_files')}>
                                             {(['name', 'size', 'date'] as const).map(field => (

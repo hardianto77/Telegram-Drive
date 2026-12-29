@@ -249,7 +249,7 @@ function AppContent() {
       ? { stage: "sponsor", percent: 96 }
       : startupProgress;
     return (
-      <main className="h-screen w-screen flex items-center justify-center bg-telegram-bg">
+      <main className="flex h-screen w-screen items-center justify-center bg-telegram-bg supports-[height:100dvh]:h-dvh">
         <div className="flex w-full max-w-sm flex-col items-center gap-5 px-8" role="status" aria-live="polite">
           <img src="/logo.svg" className="w-16 h-16" alt={i18n.t("common.app_title")} />
           <div className="w-full text-center">

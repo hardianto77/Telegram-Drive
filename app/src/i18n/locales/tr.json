@@ -1536,7 +1536,9 @@
     "unlock": "Kilidi aç",
     "id_number": "API ID bir sayı olmalıdır",
     "no_spaces": "API ID ve API Hash boşluk içeremez. Boşlukları kaldırın.",
-    "credentials_required": "Hem API ID hem de Hash gereklidir."
+    "credentials_required": "Hem API ID hem de Hash gereklidir.",
+    "phone_title": "Telefonla güvenli oturum açma",
+    "phone_description": "Mobil oturum açma, Telegram telefon numaranızı ve doğrulama kodunu kullanır. Telegram, bu açık kaynaklı istemciyi tanımlamak için tek seferlik API ID ve API Hash istemeye devam eder."
   },
   "protection_labels": {
     "decrypted": "Şifresi çözülmüş",

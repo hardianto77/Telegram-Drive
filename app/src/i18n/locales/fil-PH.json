@@ -1536,7 +1536,9 @@
     "unlock": "I-unlock",
     "id_number": "Dapat numero ang API ID",
     "no_spaces": "Hindi maaaring may espasyo ang API ID at API Hash. Alisin ang mga espasyo.",
-    "credentials_required": "Kailangan ang parehong API ID at Hash."
+    "credentials_required": "Kailangan ang parehong API ID at Hash.",
+    "phone_title": "Ligtas na pag-sign in gamit ang telepono",
+    "phone_description": "Ginagamit ng mobile sign-in ang iyong numero sa Telegram at verification code. Kailangan pa rin ng Telegram ang minsanang API ID at API Hash para makilala ang open-source na client na ito."
   },
   "protection_labels": {
     "decrypted": "Na-decrypt",

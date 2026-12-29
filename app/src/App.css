@@ -130,6 +130,7 @@ body,
   padding: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -143,9 +144,18 @@ body,
 }
 
 /* The existing sponsor mounts at the inline end. Allow for its 300px width
-   and both gutters, only while present, without another eligibility check. */
-.desktop-shell:has(> aside[role="complementary"]) :is(.desktop-transfers, #saved-links-panel > nav, .file-sort-menu, .search-filter-panel) {
-  margin-inline-end: calc(300px + 2rem);
+   and both gutters on wide viewports only, so narrow/mobile popovers stay on-screen. */
+@media (min-width: 1024px) {
+  .desktop-shell:has(> aside[role="complementary"]) :is(.desktop-transfers, #saved-links-panel > nav, .file-sort-menu, .search-filter-panel) {
+    margin-inline-end: calc(300px + 2rem);
+  }
+}
+
+@media (pointer: coarse) {
+  .file-card-info .quiet-control {
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+  }
 }
 
 @layer base {

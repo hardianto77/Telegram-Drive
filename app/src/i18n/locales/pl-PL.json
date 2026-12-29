@@ -1550,7 +1550,9 @@
     "unlock": "Odblokuj",
     "id_number": "API ID musi być liczbą",
     "no_spaces": "API ID i API Hash nie mogą zawierać spacji. Usuń spacje.",
-    "credentials_required": "Wymagane są zarówno API ID, jak i Hash."
+    "credentials_required": "Wymagane są zarówno API ID, jak i Hash.",
+    "phone_title": "Bezpieczne logowanie numerem telefonu",
+    "phone_description": "Logowanie mobilne korzysta z numeru telefonu Telegram i kodu weryfikacyjnego. Telegram nadal wymaga jednorazowego podania API ID oraz API Hash w celu identyfikacji tego klienta open source."
   },
   "protection_labels": {
     "decrypted": "Odszyfrowany",

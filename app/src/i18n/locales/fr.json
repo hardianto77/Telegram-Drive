@@ -1543,7 +1543,9 @@
     "unlock": "Déverrouiller",
     "id_number": "L’API ID doit être un nombre",
     "no_spaces": "L’API ID et l’API Hash ne peuvent pas contenir d’espaces. Supprimez les espaces.",
-    "credentials_required": "L’API ID et le Hash sont tous deux requis."
+    "credentials_required": "L’API ID et le Hash sont tous deux requis.",
+    "phone_title": "Connexion sécurisée par téléphone",
+    "phone_description": "La connexion mobile utilise votre numéro de téléphone Telegram et un code de vérification. Un API ID et un API Hash restent requis une seule fois par Telegram pour identifier ce client open source."
   },
   "protection_labels": {
     "decrypted": "Déchiffré",

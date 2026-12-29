@@ -1536,7 +1536,9 @@
     "unlock": "Buka kunci",
     "id_number": "API ID harus berupa angka",
     "no_spaces": "API ID dan API Hash tidak boleh berisi spasi. Hapus semua spasi.",
-    "credentials_required": "API ID dan Hash keduanya diperlukan."
+    "credentials_required": "API ID dan Hash keduanya diperlukan.",
+    "phone_title": "Masuk aman dengan nomor telepon",
+    "phone_description": "Masuk di perangkat seluler menggunakan nomor telepon Telegram dan kode verifikasi Anda. Telegram tetap memerlukan API ID dan API Hash satu kali untuk mengenali klien sumber terbuka ini."
   },
   "protection_labels": {
     "decrypted": "Didekripsi",

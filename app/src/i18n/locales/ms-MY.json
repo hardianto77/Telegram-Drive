@@ -1536,7 +1536,9 @@
     "unlock": "Buka kunci",
     "id_number": "API ID mesti nombor",
     "no_spaces": "API ID dan API Hash tidak boleh mengandungi ruang. Buang semua ruang.",
-    "credentials_required": "API ID dan Hash kedua-duanya diperlukan."
+    "credentials_required": "API ID dan Hash kedua-duanya diperlukan.",
+    "phone_title": "Log masuk selamat dengan telefon",
+    "phone_description": "Log masuk mudah alih menggunakan nombor telefon Telegram dan kod pengesahan anda. Telegram masih memerlukan API ID dan API Hash sekali sahaja untuk mengenal pasti klien sumber terbuka ini."
   },
   "protection_labels": {
     "decrypted": "Dinyahsulit",

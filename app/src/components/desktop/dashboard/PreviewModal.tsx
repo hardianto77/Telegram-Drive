@@ -463,8 +463,8 @@ export function PreviewModal({
     }, [onClose, onNext, onPrev, imagePreview, zoomImageTo, fitImage, showActualImageSize, panImageBy]);
 
     return (
-        <div ref={viewerRef} role="dialog" aria-modal="true" aria-label={sanitizeDisplayName(file.name)} className="viewer-overlay fixed inset-0 z-[150] flex items-center justify-center p-4" onClick={onClose}>
-            <div className="relative flex max-h-screen w-full max-w-5xl flex-col items-center justify-center" onClick={(event) => event.stopPropagation()}>
+        <div ref={viewerRef} role="dialog" aria-modal="true" aria-label={sanitizeDisplayName(file.name)} className="viewer-overlay fixed inset-0 z-[150] flex items-center justify-center px-3 py-12 sm:p-6 sm:py-14" onClick={onClose}>
+            <div className="relative flex max-h-full w-full max-w-5xl flex-col items-center justify-center" onClick={(event) => event.stopPropagation()}>
                 <button
                     onClick={onPrev}
                     disabled={!onPrev}
@@ -504,7 +504,7 @@ export function PreviewModal({
                 {!error && imagePreview && (
                     <div
                         ref={imageViewportRef}
-                        className={`viewer-panel relative flex h-[85vh] w-full items-center justify-center ${imageTransform.zoom > 1 ? (imageInteracting ? 'cursor-grabbing' : 'cursor-grab') : 'cursor-zoom-in'}`}
+                        className={`viewer-panel relative flex h-[min(78dvh,calc(100dvh-7.5rem))] w-full items-center justify-center ${imageTransform.zoom > 1 ? (imageInteracting ? 'cursor-grabbing' : 'cursor-grab') : 'cursor-zoom-in'}`}
                         style={{ touchAction: 'none', overscrollBehavior: 'contain' }}
                         onWheel={handleImageWheel}
                         onPointerDown={handleImagePointerDown}

@@ -1536,7 +1536,9 @@
     "unlock": "잠금 해제",
     "id_number": "API ID는 숫자여야 합니다",
     "no_spaces": "API ID와 API Hash에는 공백을 넣을 수 없습니다. 공백을 제거하세요.",
-    "credentials_required": "API ID와 Hash가 모두 필요합니다."
+    "credentials_required": "API ID와 Hash가 모두 필요합니다.",
+    "phone_title": "전화번호 기반 보안 로그인",
+    "phone_description": "모바일 로그인은 Telegram 전화번호와 인증 코드를 사용합니다. Telegram은 이 오픈소스 클라이언트를 식별하기 위해 최초 1회 API ID와 API Hash를 여전히 요구합니다."
   },
   "protection_labels": {
     "decrypted": "복호화됨",

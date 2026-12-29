@@ -52,7 +52,7 @@ export function RenameFileModal({ fileName, localOnly, onRename, onClose }: Rena
 
     return (
         <div
-            className="fixed inset-0 z-[250] flex items-center justify-center bg-black/50 backdrop-blur-sm"
+            className="fixed inset-0 z-[250] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
             onClick={onClose}
         >
             <div
@@ -61,7 +61,7 @@ export function RenameFileModal({ fileName, localOnly, onRename, onClose }: Rena
                 aria-modal="true"
                 aria-labelledby={titleId}
                 tabIndex={-1}
-                className="bg-telegram-surface border border-telegram-border rounded-xl w-[360px] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+                className="w-[min(380px,calc(100vw-2rem))] overflow-hidden rounded-xl border border-telegram-border bg-telegram-surface shadow-2xl animate-in fade-in zoom-in-95 duration-150"
                 onClick={e => e.stopPropagation()}
             >
                 <div className="p-4 border-b border-telegram-border flex items-center justify-between">

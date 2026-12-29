@@ -1543,7 +1543,9 @@
     "unlock": "Desbloquear",
     "id_number": "El API ID debe ser un número",
     "no_spaces": "El API ID y el API Hash no pueden contener espacios. Elimina los espacios.",
-    "credentials_required": "Se necesitan tanto el API ID como el Hash."
+    "credentials_required": "Se necesitan tanto el API ID como el Hash.",
+    "phone_title": "Inicio de sesión seguro por teléfono",
+    "phone_description": "El inicio de sesión móvil usa tu número de teléfono de Telegram y un código de verificación. Telegram sigue solicitando un API ID y un API Hash por única vez para identificar este cliente de código abierto."
   },
   "protection_labels": {
     "decrypted": "Descifrado",

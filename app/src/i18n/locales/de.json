@@ -1536,7 +1536,9 @@
     "unlock": "Entsperren",
     "id_number": "API ID muss eine Zahl sein",
     "no_spaces": "API ID und API Hash dürfen keine Leerzeichen enthalten. Entfernen Sie die Leerzeichen.",
-    "credentials_required": "API ID und Hash sind beide erforderlich."
+    "credentials_required": "API ID und Hash sind beide erforderlich.",
+    "phone_title": "Sichere Anmeldung per Telefonnummer",
+    "phone_description": "Die mobile Anmeldung nutzt Ihre Telegram-Telefonnummer und einen Bestätigungscode. Eine einmalige API-ID und ein API-Hash sind für Telegram weiterhin erforderlich, um diesen Open-Source-Client zu identifizieren."
   },
   "protection_labels": {
     "decrypted": "Entschlüsselt",

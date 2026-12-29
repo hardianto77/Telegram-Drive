@@ -1550,7 +1550,9 @@
     "unlock": "Розблокувати",
     "id_number": "API ID має бути числом",
     "no_spaces": "API ID та API Hash не можуть містити пробілів. Видаліть пробіли.",
-    "credentials_required": "Потрібні і API ID, і Hash."
+    "credentials_required": "Потрібні і API ID, і Hash.",
+    "phone_title": "Безпечний вхід за номером телефону",
+    "phone_description": "Мобільний вхід використовує ваш номер телефону Telegram і код підтвердження. Telegram усе ще одноразово вимагає API ID та API Hash для ідентифікації цього клієнта з відкритим кодом."
   },
   "protection_labels": {
     "decrypted": "Розшифровано",

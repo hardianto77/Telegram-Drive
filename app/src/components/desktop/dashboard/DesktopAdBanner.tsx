@@ -163,7 +163,7 @@ export function DesktopAdBanner({ suppressed = false, onSupport, onManualDismiss
     <aside
       role="complementary"
       aria-label={i18n.t("ads.auto_close_label",{seconds:countdown})}
-      className={`fixed bottom-4 end-4 z-40 w-[300px] overflow-hidden rounded-container border border-app-border bg-app-surface-raised shadow-[var(--shadow-floating)] transition-all duration-200 motion-reduce:transition-none ${exiting ? 'translate-y-2 opacity-0' : 'opacity-100'}`}
+      className={`fixed bottom-4 end-4 z-40 w-[min(300px,calc(100vw-2rem))] overflow-hidden rounded-container border border-app-border bg-app-surface-raised shadow-[var(--shadow-floating)] transition-all duration-200 motion-reduce:transition-none ${exiting ? 'translate-y-2 opacity-0' : 'opacity-100'}`}
     >
       <header className="flex min-h-10 items-center gap-2 border-b border-app-border-subtle px-3 py-2">
         <span className="sponsored-label border-0 px-0">{i18n.t("ads.sponsored")}</span>

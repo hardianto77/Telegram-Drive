@@ -1536,7 +1536,9 @@
     "unlock": "Mở khóa",
     "id_number": "API ID phải là một số",
     "no_spaces": "API ID và API Hash không được chứa dấu cách. Hãy xóa dấu cách.",
-    "credentials_required": "Cần cả API ID và Hash."
+    "credentials_required": "Cần cả API ID và Hash.",
+    "phone_title": "Đăng nhập an toàn bằng số điện thoại",
+    "phone_description": "Đăng nhập trên di động sử dụng số điện thoại Telegram và mã xác minh của bạn. Telegram vẫn yêu cầu API ID và API Hash một lần để xác định ứng dụng mã nguồn mở này."
   },
   "protection_labels": {
     "decrypted": "Đã giải mã",

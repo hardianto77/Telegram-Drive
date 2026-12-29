@@ -1536,7 +1536,9 @@
     "unlock": "解鎖",
     "id_number": "API ID 必須為數字",
     "no_spaces": "API ID 和 API Hash 不能包含空格。請移除空格。",
-    "credentials_required": "API ID 和 Hash 都必須填寫。"
+    "credentials_required": "API ID 和 Hash 都必須填寫。",
+    "phone_title": "手機號碼優先安全登入",
+    "phone_description": "行動裝置登入會使用您的 Telegram 手機號碼與驗證碼。Telegram 仍需要一次性提供 API ID 與 API Hash 來識別此開源用戶端。"
   },
   "protection_labels": {
     "decrypted": "已解密",

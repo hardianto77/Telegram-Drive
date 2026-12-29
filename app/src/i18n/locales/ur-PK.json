@@ -1536,7 +1536,9 @@
     "unlock": "قفل کھولیں",
     "id_number": "API ID ایک عدد ہونا چاہیے",
     "no_spaces": "API ID اور API Hash میں خالی جگہ نہیں ہو سکتی۔ خالی جگہیں ہٹائیں۔",
-    "credentials_required": "API ID اور Hash دونوں ضروری ہیں۔"
+    "credentials_required": "API ID اور Hash دونوں ضروری ہیں۔",
+    "phone_title": "فون کے ذریعے محفوظ سائن ان",
+    "phone_description": "موبائل سائن ان آپ کا ٹیلیگرام فون نمبر اور تصدیقی کوڈ استعمال کرتا ہے۔ اس اوپن سورس کلائنٹ کی شناخت کے لیے ٹیلیگرام کو اب بھی ایک بار API ID اور API Hash درکار ہوتا ہے۔"
   },
   "protection_labels": {
     "decrypted": "رمز کشائی شدہ",

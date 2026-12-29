@@ -51,15 +51,15 @@ export function FirstFileGuide({ progress, recovery, retryAt, actionPending, onU
     </div>;
 
     return <div className="fixed inset-0 z-[190] flex items-center justify-center bg-app-overlay p-4 backdrop-blur-sm">
-        <div ref={panelRef} role="dialog" aria-modal="true" aria-labelledby="first-file-guide-title" tabIndex={-1} className="quiet-raised w-[min(540px,calc(100vw-2rem))] overflow-hidden">
-            <header className="flex items-start justify-between gap-4 border-b border-app-border-subtle px-5 py-4">
+        <div ref={panelRef} role="dialog" aria-modal="true" aria-labelledby="first-file-guide-title" tabIndex={-1} className="quiet-raised flex max-h-[calc(100dvh-2rem)] w-[min(540px,calc(100vw-2rem))] flex-col overflow-hidden">
+            <header className="flex shrink-0 items-start justify-between gap-4 border-b border-app-border-subtle px-5 py-4">
                 <div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-app-accent">{t('drive_intro.progress', { current: Math.min(steps.filter(step => step.complete).length + 1, steps.length), total: steps.length })}</p>
                     <h2 id="first-file-guide-title" className="mt-1 text-lg font-semibold text-app-text">{t('first_file_guide.title')}</h2>
                 </div>
                 <button type="button" onClick={onDismiss} className="quiet-control p-2 text-app-text-secondary" aria-label={t('common.close')}><X className="h-4 w-4" /></button>
             </header>
-            <div className="space-y-4 p-5">
+            <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-5">
                 <p className="text-sm leading-6 text-app-text-secondary">{t('first_file_guide.description')}</p>
                 <ol className="space-y-3">
                     {steps.map((step, index) => <li key={step.label} className={`rounded-xl border p-3 ${step.complete ? 'border-app-accent/25 bg-app-selected/40' : index === steps.findIndex(item => !item.complete) ? 'border-app-accent/35 bg-app-surface' : 'border-app-border-subtle bg-app-surface/50'}`}>
@@ -76,7 +76,7 @@ export function FirstFileGuide({ progress, recovery, retryAt, actionPending, onU
                     {recoveryAction && <button type="button" onClick={recoveryAction.run} disabled={actionPending} className="quiet-control min-h-9 px-3 text-xs font-medium text-app-accent">{recoveryAction.label}</button>}
                 </div>}
             </div>
-            <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-app-border-subtle px-5 py-4">
+            <footer className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-app-border-subtle px-5 py-4">
                 <div className="flex gap-2"><button type="button" onClick={onHelp} className="quiet-control px-3 py-2 text-xs font-medium text-app-text-secondary">{t('drive_intro.help')}</button><button type="button" onClick={onDismiss} className="quiet-control px-3 py-2 text-xs font-medium text-app-text-secondary">{t('first_file_guide.later')}</button></div>
                 <button type="button" onClick={activeAction} disabled={actionPending} aria-busy={actionPending} className="quiet-control bg-app-accent px-4 py-2 text-sm font-semibold text-app-accent-contrast disabled:opacity-60">{actionPending ? t('common.loading') : activeLabel}</button>
             </footer>

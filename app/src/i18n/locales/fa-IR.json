@@ -1536,7 +1536,9 @@
     "unlock": "باز کردن قفل",
     "id_number": "API ID باید عدد باشد",
     "no_spaces": "API ID و API Hash نباید فاصله داشته باشند. فاصله‌ها را حذف کنید.",
-    "credentials_required": "هم API ID و هم Hash لازم است."
+    "credentials_required": "هم API ID و هم Hash لازم است.",
+    "phone_title": "ورود امن با شماره تلفن",
+    "phone_description": "ورود در موبایل از شماره تلفن تلگرام و کد تأیید استفاده می‌کند. تلگرام همچنان یک‌بار به API ID و API Hash برای شناسایی این کلاینت متن‌باز نیاز دارد."
   },
   "protection_labels": {
     "decrypted": "رمزگشایی‌شده",

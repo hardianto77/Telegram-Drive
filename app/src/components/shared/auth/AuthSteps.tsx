@@ -58,9 +58,9 @@ export function AuthSetupStep({
   return (
     <motion.form key="setup" data-ui-motion initial={reducedMotion ? false : { x: 20, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={transition(160)} onSubmit={onSubmit} className="space-y-4">
       <div className="rounded-container border border-app-accent/20 bg-app-accent/5 p-4 text-center">
-        <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-app-selected text-app-accent"><QrCode className="h-5 w-5" /></div>
-        <h2 className="mt-3 text-sm font-semibold text-app-text">{t('auth_copy.qr_title')}</h2>
-        <p className="mt-1 text-xs leading-5 text-app-text-secondary">{t('auth_copy.qr_description')}</p>
+        <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-app-selected text-app-accent">{isMobile ? <Phone className="h-5 w-5" /> : <QrCode className="h-5 w-5" />}</div>
+        <h2 className="mt-3 text-sm font-semibold text-app-text">{isMobile ? t('auth_copy.phone_title') : t('auth_copy.qr_title')}</h2>
+        <p className="mt-1 text-xs leading-5 text-app-text-secondary">{isMobile ? t('auth_copy.phone_description') : t('auth_copy.qr_description')}</p>
       </div>
       <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-app-text-tertiary"><span className="h-px flex-1 bg-app-border-subtle" />{t('auth_copy.advanced')}<span className="h-px flex-1 bg-app-border-subtle" /></div>
       <div className="space-y-3">

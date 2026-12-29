@@ -1536,7 +1536,9 @@
     "unlock": "ปลดล็อก",
     "id_number": "API ID ต้องเป็นตัวเลข",
     "no_spaces": "API ID และ API Hash ห้ามมีช่องว่าง โปรดลบช่องว่างออก",
-    "credentials_required": "ต้องกรอกทั้ง API ID และ Hash"
+    "credentials_required": "ต้องกรอกทั้ง API ID และ Hash",
+    "phone_title": "ลงชื่อเข้าใช้อย่างปลอดภัยด้วยหมายเลขโทรศัพท์",
+    "phone_description": "การลงชื่อเข้าใช้บนมือถือใช้หมายเลขโทรศัพท์ Telegram และรหัสยืนยันของคุณ โดย Telegram ยังคงต้องใช้ API ID และ API Hash เพียงครั้งเดียวเพื่อระบุตัวตนของไคลเอนต์โอเพนซอร์สนี้"
   },
   "protection_labels": {
     "decrypted": "ถอดรหัสแล้ว",

@@ -1,6 +1,6 @@
 import { sanitizeDisplayName } from '../../../utils/displayName';
 import i18n from '../../../i18n';
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState, type CSSProperties } from 'react';
 import { Bookmark, HardDrive, Folder, Plus, RefreshCw, LogOut, ChevronLeft, ChevronRight, Settings2, Trash2, Check, X, Eye, EyeOff, Clock3, Star, Pin, FileWarning, CalendarClock, Copy, type LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { SidebarItem, sidebarRowClass } from './SidebarItem';
@@ -131,12 +131,15 @@ interface SidebarProps {
     createFolderRequest?: number;
     activeSmartView?: SmartView | null;
     onSmartViewChange?: (view: SmartView | null) => void;
+    mobileOpen?: boolean;
+    onCloseMobile?: () => void;
 }
 
 export function Sidebar({
     folders, groups = [], activeFolderId, setActiveFolderId, onDelete, onRename, onToggleVisibility, onExportInvite, onCreate,
     isSyncing, isConnected, onSync, onLogout, ownerId, bandwidth, accountingUnavailable,
-    onAssignFolderToGroup, onCreateGroup, onUpdateGroup, onDeleteGroup, createFolderRequest = 0, activeSmartView = null, onSmartViewChange
+    onAssignFolderToGroup, onCreateGroup, onUpdateGroup, onDeleteGroup, createFolderRequest = 0, activeSmartView = null, onSmartViewChange,
+    mobileOpen = false, onCloseMobile
 }: SidebarProps) {
     const [showNewFolderInput, setShowNewFolderInput] = useState(false);
     const { t } = useTranslation();
@@ -152,6 +155,15 @@ export function Sidebar({
     useEffect(() => {
         if (createFolderRequest > 0) setShowNewFolderInput(true);
     }, [createFolderRequest]);
+
+    useEffect(() => {
+        if (!mobileOpen) return;
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') onCloseMobile?.();
+        };
+        window.addEventListener('keydown', onKeyDown);
+        return () => window.removeEventListener('keydown', onKeyDown);
+    }, [mobileOpen, onCloseMobile]);
 
     const handleSaveGroup = async () => {
         if (!groupName.trim()) return;
@@ -183,42 +195,65 @@ export function Sidebar({
         return folder.group_id === activeGroupId;
     });
 
+    const isCollapsed = settings.sidebarCollapsed && !mobileOpen;
     const groupColors = new Map(groups.map(group => [group.id, group.color_hex]));
     const renderSmartViewButton = ([view, Icon, label]: readonly [SmartView, LucideIcon, string]) => (
         <button
             key={view}
             type="button"
-            onClick={() => onSmartViewChange?.(view)}
+            onClick={() => { onSmartViewChange?.(view); onCloseMobile?.(); }}
             title={label}
             aria-current={activeSmartView === view ? 'page' : undefined}
-            className={sidebarRowClass(activeSmartView === view, settings.sidebarCollapsed)}
+            className={sidebarRowClass(activeSmartView === view, isCollapsed)}
         >
             <Icon className="h-4 w-4 shrink-0" />
-            {!settings.sidebarCollapsed && <span className="truncate">{label}</span>}
+            {!isCollapsed && <span className="truncate">{label}</span>}
         </button>
     );
 
+    const sidebarWidth = isCollapsed ? quietMetrics.sidebarWidth.collapsed : quietMetrics.sidebarWidth.expanded;
+
     return (
-        <aside
-            className="flex shrink-0 flex-col border-e border-app-border-subtle bg-app-sidebar transition-[width] duration-[var(--motion-slow)]"
-            style={{ width: settings.sidebarCollapsed ? quietMetrics.sidebarWidth.collapsed : quietMetrics.sidebarWidth.expanded }}
-            onClick={e => e.stopPropagation()}
-        >
-            <div className={`desktop-chrome-row bg-app-canvas ${settings.sidebarCollapsed ? 'flex-col justify-center gap-px' : 'justify-between'}`}>
+        <>
+            {mobileOpen && (
+                <div
+                    className="fixed inset-0 z-40 bg-app-overlay backdrop-blur-xs md:hidden"
+                    aria-hidden="true"
+                    onClick={onCloseMobile}
+                />
+            )}
+            <aside
+                className={`fixed inset-y-0 start-0 z-50 flex w-[min(82vw,18rem)] shrink-0 flex-col border-e border-app-border-subtle bg-app-sidebar transition-[width,transform] duration-[var(--motion-slow)] md:static md:z-auto md:w-[var(--sidebar-width)] ${mobileOpen ? 'translate-x-0 shadow-2xl' : 'max-md:-translate-x-full max-md:rtl:translate-x-full max-md:invisible max-md:pointer-events-none'}`}
+                style={{ '--sidebar-width': `${sidebarWidth}px` } as CSSProperties}
+                onClick={e => e.stopPropagation()}
+            >
+            <div className={`desktop-chrome-row bg-app-canvas ${isCollapsed ? 'flex-col justify-center gap-px' : 'justify-between'}`}>
                 <div className="flex min-w-0 items-center gap-2.5">
-                    <img src="/logo.svg" className={settings.sidebarCollapsed ? 'h-[22px] w-[22px]' : 'size-[30px] shrink-0'} alt={t('common.app_title')} />
-                    {!settings.sidebarCollapsed && (
+                    <img src="/logo.svg" className={isCollapsed ? 'h-[22px] w-[22px]' : 'size-[30px] shrink-0'} alt={t('common.app_title')} />
+                    {!isCollapsed && (
                         <span aria-hidden="true" className="truncate text-app-title font-bold tracking-tight text-app-text">{t('common.app_title')}</span>
                     )}
                 </div>
-                <button
-                    onClick={() => updateSetting('sidebarCollapsed', !settings.sidebarCollapsed)}
-                    className={`quiet-control flex shrink-0 items-center justify-center text-app-text-secondary hover:text-app-text rtl:rotate-180 ${settings.sidebarCollapsed ? 'h-5 w-6' : 'h-7 w-7'}`}
-                    aria-expanded={!settings.sidebarCollapsed}
-                    title={settings.sidebarCollapsed ? t('common.expand_sidebar') : t('common.collapse_sidebar')}
-                >
-                    {settings.sidebarCollapsed ? <ChevronRight className="h-3.5 w-3.5" /> : <ChevronLeft className="h-3.5 w-3.5" />}
-                </button>
+                <div className="flex items-center gap-1">
+                    {onCloseMobile && (
+                        <button
+                            type="button"
+                            onClick={onCloseMobile}
+                            className="quiet-control flex h-8 w-8 shrink-0 items-center justify-center text-app-text-secondary hover:text-app-text md:hidden"
+                            aria-label={t('common.close')}
+                        >
+                            <X className="h-4 w-4" />
+                        </button>
+                    )}
+                    <button
+                        onClick={() => updateSetting('sidebarCollapsed', !settings.sidebarCollapsed)}
+                        className={`quiet-control hidden shrink-0 items-center justify-center text-app-text-secondary hover:text-app-text rtl:rotate-180 md:flex ${isCollapsed ? 'h-5 w-6' : 'h-7 w-7'}`}
+                        aria-expanded={!settings.sidebarCollapsed}
+                        title={settings.sidebarCollapsed ? t('common.expand_sidebar') : t('common.collapse_sidebar')}
+                    >
+                        {settings.sidebarCollapsed ? <ChevronRight className="h-3.5 w-3.5" /> : <ChevronLeft className="h-3.5 w-3.5" />}
+                    </button>
+                </div>
             </div>
 
             <nav className="min-h-0 flex-1 scroll-pt-12 space-y-0.5 overflow-y-auto px-2 py-3">
@@ -226,9 +261,9 @@ export function Sidebar({
                     icon={Bookmark}
                     label={t('common.saved_messages')}
                     active={activeFolderId === null && !activeSmartView}
-                    onClick={() => { onSmartViewChange?.(null); setActiveFolderId(null); }}
+                    onClick={() => { onSmartViewChange?.(null); setActiveFolderId(null); onCloseMobile?.(); }}
                     folderId={null}
-                    collapsed={settings.sidebarCollapsed}
+                    collapsed={isCollapsed}
                 />
                 {([
                     ['recents', Clock3, t('common.recents')],
@@ -237,7 +272,7 @@ export function Sidebar({
                     ['offline', HardDrive, t('common.offline_files')],
                 ] as const).map(renderSmartViewButton)}
 
-                {!settings.sidebarCollapsed && (
+                {!isCollapsed && (
                     <>
                         <div className="flex items-center justify-between pt-3">
                             <span className={sectionTitle}>
@@ -402,20 +437,20 @@ export function Sidebar({
                             color={settings.hideGroups || folder.group_id == null ? undefined : groupColors.get(folder.group_id)}
                             label={sanitizeDisplayName(folder.name)}
                             active={activeFolderId === folder.id && !activeSmartView}
-                            onClick={() => { onSmartViewChange?.(null); setActiveFolderId(folder.id); }}
+                            onClick={() => { onSmartViewChange?.(null); setActiveFolderId(folder.id); onCloseMobile?.(); }}
                             onDelete={() => onDelete(folder.id, folder.name)}
                             onRename={() => onRename(folder.id, folder.name)}
                             onToggleVisibility={() => onToggleVisibility(folder.id, folder.name, !!(folder.is_public || folder.username))}
                             onExportInvite={() => onExportInvite(folder.id, folder.name)}
                             folderId={folder.id}
                             isPublic={!!(folder.is_public || folder.username)}
-                            collapsed={settings.sidebarCollapsed}
+                            collapsed={isCollapsed}
                             groups={groups}
                             onAssignFolderToGroup={onAssignFolderToGroup}
                         />
                     ))}
                 </SortableContext>
-                {!settings.sidebarCollapsed && <p className={`${sectionTitle} pb-1 pt-3`}>{t('common.storage_insights')}</p>}
+                {!isCollapsed && <p className={`${sectionTitle} pb-1 pt-3`}>{t('common.storage_insights')}</p>}
                 {([
                     ['large', FileWarning, t('common.large_files')],
                     ['old', CalendarClock, t('common.old_files')],
@@ -423,7 +458,7 @@ export function Sidebar({
                 ] as const).map(renderSmartViewButton)}
             </nav>
             {/* Sticky Create Folder section — always visible above the footer */}
-            {!settings.sidebarCollapsed && (
+            {!isCollapsed && (
                 <div className="shrink-0 overflow-y-auto border-t border-app-border-subtle p-2" style={{ maxHeight: '40%' }}>
                     <button
                         onClick={() => setShowNewFolderInput(true)}
@@ -444,12 +479,12 @@ export function Sidebar({
                 <CreateFolderDialog onClose={() => setShowNewFolderInput(false)} onCreate={onCreate} />
             )}
 
-            <div className={`flex max-h-[45%] shrink-0 flex-col gap-1.5 overflow-y-auto border-t border-app-border-subtle py-2 ${settings.sidebarCollapsed ? 'items-center px-2' : 'px-3'}`}>
+            <div className={`flex max-h-[45%] shrink-0 flex-col gap-1.5 overflow-y-auto border-t border-app-border-subtle py-2 ${isCollapsed ? 'items-center px-2' : 'px-3'}`}>
                 {ownerId && <Suspense fallback={null}>
-                    <AccountTrigger key={ownerId} ownerId={ownerId} collapsed={settings.sidebarCollapsed} onLogout={onLogout} />
+                    <AccountTrigger key={ownerId} ownerId={ownerId} collapsed={isCollapsed} onLogout={onLogout} />
                 </Suspense>}
-                <SyncStatusBadge collapsed={settings.sidebarCollapsed} />
-                {settings.sidebarCollapsed ? (
+                <SyncStatusBadge collapsed={isCollapsed} />
+                {isCollapsed ? (
                     <>
                         <div
                             className={`h-2 w-2 flex-shrink-0 rounded-full ${isConnected ? 'bg-app-success' : 'bg-app-danger'}`}
@@ -505,5 +540,6 @@ export function Sidebar({
                 )}
             </div>
         </aside>
+        </>
     );
 }
